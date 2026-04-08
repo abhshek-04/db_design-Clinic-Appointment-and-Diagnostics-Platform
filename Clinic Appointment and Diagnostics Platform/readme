@@ -1,0 +1,20 @@
+ ***Overview***
+
+This database is designed for a modern clinic that wants to manage its day-to-day operations digitally — replacing manual registers and paper-based records with a clean, structured system.
+
+The platform covers everything from booking an appointment to the final payment. A patient can book an appointment with a doctor, the appointment leads to an actual consultation, the doctor can prescribe diagnostic tests during that consultation, reports are generated against those tests, and payment is tracked against the appointment — all connected and traceable.
+
+The design carefully separates appointments from consultations (a booked slot is not the same as an actual visit), keeps diagnostic tests linked to consultations rather than directly to patients, and organizes doctors under departments for proper specialty management.
+
+
+**Design the ER**
+
+Department.department_id < Doctor.department_id
+Doctor.doctor_id < Appointment.doctor_id
+Patient.patient_id < Appointment.patient_id
+Appointment.appointment_id - Consultation.appointment_id
+Consultation.consultation_id < Diagnostic_Test.consultation_id
+Diagnostic_Test.test_id - Report.test_id
+Patient.patient_id < Report.patient_id
+Appointment.appointment_id - Payment.appointment_id
+Patient.patient_id < Payment.patient_id
